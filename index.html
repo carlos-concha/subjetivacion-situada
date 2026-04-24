@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subjetivación Situada · Carlos Concha · 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Instrument+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#f7f4ef;
+  --ink:#16130f;
+  --red:#a82218;
+  --red-pale:#f2e8e6;
+  --steel:#2d4a6b;
+  --sand:#8a7a5a;
+  --rule:#d6d0c8;
+  --muted:#7a746c;
+  --mid:#3a3530;
+  --surface:#efeae2;
+  --pad:clamp(1.5rem,5vw,4rem);
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Instrument Sans',sans-serif;font-weight:400;overflow-x:hidden}
+
+/* LANG */
+.lang-switch{position:fixed;top:1rem;right:1rem;z-index:300;display:flex;gap:2px}
+.lang-switch button{font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;border:1px solid var(--rule);background:var(--paper);color:var(--muted);padding:0.25rem 0.5rem;cursor:pointer;transition:all 0.12s}
+.lang-switch button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* ══ 1. IDENTITY — what this research is ══ */
+.identity{
+  padding:clamp(3rem,6vh,5rem) var(--pad) clamp(2.5rem,5vh,4rem);
+  border-bottom:1px solid var(--rule);
+  display:grid;
+  grid-template-columns:3fr 2fr;
+  gap:4rem;
+  align-items:start;
+}
+
+.identity-left{}
+
+.research-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--red);margin-bottom:1.2rem;
+}
+
+.research-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.6rem,5vw,4.2rem);
+  font-weight:700;line-height:0.97;
+  letter-spacing:-0.025em;
+  color:var(--ink);
+  margin-bottom:0.5rem;
+}
+
+.research-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.1rem,2vw,1.5rem);
+  font-weight:600;font-style:italic;
+  color:var(--muted);
+  margin-bottom:clamp(1.5rem,3vh,2.5rem);
+  line-height:1.3;
+}
+
+.research-desc{
+  font-size:0.97rem;line-height:1.8;color:var(--mid);
+  max-width:520px;
+}
+
+.identity-right{
+  display:flex;flex-direction:column;
+  gap:1.5rem;
+  padding-top:0.5rem;
+}
+
+.status-card{
+  border:1px solid var(--rule);
+  padding:1.2rem 1.4rem;
+  background:var(--surface);
+}
+.status-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.52rem;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:0.5rem;
+}
+.status-text{font-size:0.84rem;line-height:1.65;color:var(--mid)}
+
+.cta{
+  display:inline-flex;align-items:center;gap:0.7rem;
+  background:var(--ink);color:#fff;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.66rem;letter-spacing:0.1em;text-transform:uppercase;
+  padding:0.85rem 1.2rem;text-decoration:none;
+  transition:background 0.15s;
+  width:100%;justify-content:space-between;
+}
+.cta:hover{background:var(--red)}
+.cta-doi{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.52rem;letter-spacing:0.07em;color:var(--muted);
+}
+
+.author-block{border-top:1px solid var(--rule);padding-top:1rem}
+.author-name-sm{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;font-weight:600;color:var(--ink);
+  margin-bottom:0.3rem;
+}
+.author-line{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.56rem;letter-spacing:0.06em;color:var(--muted);
+  line-height:1.9;
+}
+.author-line a{color:var(--red);text-decoration:none}
+
+/* ══ 2. FINDING — the empirical hook ══ */
+.finding{
+  padding:clamp(2.5rem,5vh,4rem) var(--pad);
+  border-bottom:1px solid var(--rule);
+}
+
+.finding-intro{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:3rem;align-items:end;
+  margin-bottom:2.5rem;
+}
+
+.finding-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:1rem;
+}
+
+h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.8rem,3.5vw,2.8rem);
+  font-weight:700;line-height:1.05;
+  letter-spacing:-0.02em;color:var(--ink);
+}
+h2 em{color:var(--red);font-style:italic}
+
+.finding-deck{font-size:0.9rem;line-height:1.8;color:var(--mid)}
+
+/* panels */
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule)}
+.panel{padding:2rem;background:var(--paper)}
+.panel-tag{font-family:'JetBrains Mono',monospace;font-size:0.54rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:0.25rem}
+.panel-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--ink);margin-bottom:0.2rem}
+.panel-desc{font-family:'JetBrains Mono',monospace;font-size:0.54rem;color:var(--muted);padding-bottom:1.4rem;margin-bottom:1.4rem;border-bottom:1px solid var(--rule)}
+
+.bars{display:flex;flex-direction:column;gap:1rem}
+.b-head{display:flex;justify-content:space-between;margin-bottom:0.35rem}
+.b-lbl{font-family:'JetBrains Mono',monospace;font-size:0.56rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)}
+.b-val{font-family:'JetBrains Mono',monospace;font-size:0.66rem;font-weight:500;color:var(--ink)}
+.b-track{height:14px;background:var(--surface);position:relative;overflow:hidden}
+.b-fill{position:absolute;left:0;top:0;height:100%;transition:width 1.6s cubic-bezier(.4,0,.2,1)}
+.fs{background:var(--red)}.fc{background:var(--steel)}.fd{background:var(--sand)}
+
+.inversion{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);margin-top:1px}
+.inv-cell{padding:1.2rem 2rem;background:var(--surface)}
+.inv-cell-label{font-family:'JetBrains Mono',monospace;font-size:0.52rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:0.6rem}
+.inv-nums{display:flex;align-items:baseline;gap:0.6rem}
+.inv-n{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;line-height:1}
+.n-s{color:var(--red)}.n-c{color:var(--steel)}
+.inv-vs{font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--muted)}
+
+.ev-legend{display:flex;gap:1.5rem;margin-top:1.2rem;flex-wrap:wrap}
+.leg{display:flex;align-items:center;gap:0.4rem;font-family:'JetBrains Mono',monospace;font-size:0.54rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)}
+.ld{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.ld-s{background:var(--red)}.ld-c{background:var(--steel)}.ld-d{background:var(--sand)}
+
+/* ══ 3. INTERPRETATION ══ */
+.interp{
+  padding:clamp(2.5rem,5vh,4rem) var(--pad);
+  border-bottom:1px solid var(--rule);
+  display:grid;grid-template-columns:5fr 7fr;gap:4rem;align-items:start;
+}
+blockquote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.2rem,2.2vw,1.65rem);
+  font-weight:600;font-style:italic;line-height:1.35;color:var(--ink);
+  border-left:2px solid var(--red);padding-left:1.2rem;
+}
+blockquote em{color:var(--red);font-style:normal}
+.interp-body{font-size:0.88rem;line-height:1.8;color:var(--mid)}
+.interp-body p+p{margin-top:0.9rem}
+
+/* ══ 4. CONTACT ══ */
+.contact{
+  padding:clamp(1.5rem,3vh,2.5rem) var(--pad);
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;
+}
+.c-label{font-family:'JetBrains Mono',monospace;font-size:0.54rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:0.8rem}
+.c-note{font-size:0.84rem;color:var(--muted);line-height:1.7}
+
+footer{
+  border-top:1px solid var(--rule);
+  padding:0.75rem var(--pad);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;
+}
+.fn{font-family:'JetBrains Mono',monospace;font-size:0.52rem;letter-spacing:0.07em;color:var(--muted)}
+
+/* BILINGUAL */
+.en,.es{display:none}
+body.lang-en .en{display:revert}
+body.lang-es .es{display:revert}
+span.en,span.es{display:none}
+body.lang-en span.en{display:inline}
+body.lang-es span.es{display:inline}
+
+@media(max-width:820px){
+  .identity{grid-template-columns:1fr;gap:2rem}
+  .finding-intro{grid-template-columns:1fr;gap:1.5rem}
+  .panels,.inversion{grid-template-columns:1fr}
+  .interp{grid-template-columns:1fr;gap:2rem}
+  .contact{grid-template-columns:1fr;gap:1.5rem}
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.identity{animation:fadeIn 0.6s ease both}
+</style>
+</head>
+<body class="lang-en">
+
+<div class="lang-switch">
+  <button class="on" onclick="setLang('en')">EN</button>
+  <button onclick="setLang('es')">ES</button>
+</div>
+
+<!-- 1. IDENTITY -->
+<div class="identity">
+  <div class="identity-left">
+    <div class="research-label en">Research in development · Working paper 2026</div>
+    <div class="research-label es">Investigación en desarrollo · Documento de trabajo 2026</div>
+
+    <div class="research-name">Subjetivación<br>Situada</div>
+    <div class="research-sub en">Agency as an effect of position</div>
+    <div class="research-sub es">La agencia como efecto de posición</div>
+
+    <p class="research-desc en">A theoretical and empirical framework proposing that what we call agency, motivation, and treatment success are not individual properties. They are effects of structural position. When systems ignore this, they systematically misclassify constrained populations as individual failures.</p>
+    <p class="research-desc es">Un marco teórico y empírico que propone que lo que llamamos agencia, motivación y éxito terapéutico no son propiedades individuales. Son efectos de la posición estructural. Cuando los sistemas ignoran esto, clasifican sistemáticamente a poblaciones constreñidas como fracasos individuales.</p>
+  </div>
+
+  <div class="identity-right">
+    <div class="status-card">
+      <div class="status-label en">Status</div>
+      <div class="status-label es">Estado</div>
+      <p class="status-text en">Working paper deposited in Zenodo (2026). Not peer-reviewed. The theoretical framework (Theory of Position and Margin, TPM) is under development and open for dialogue.</p>
+      <p class="status-text es">Documento de trabajo depositado en Zenodo (2026). No sometido a revisión por pares. El marco teórico (Teoría de Posición y Margen, TPM) está en desarrollo y abierto al diálogo.</p>
+    </div>
+
+    <a class="cta en" href="https://zenodo.org/records/19738959" target="_blank" rel="noopener">
+      <span>Read the preprint</span><span>↗</span>
+    </a>
+    <a class="cta es" href="https://zenodo.org/records/19738959" target="_blank" rel="noopener">
+      <span>Leer el preprint</span><span>↗</span>
+    </a>
+    <div class="cta-doi">doi:10.5281/zenodo.19738959</div>
+
+    <div class="author-block">
+      <div class="author-name-sm">Carlos Concha Rodríguez</div>
+      <div class="author-line">
+        CIR Gamma Ltda. · Universidad Católica del Maule<br>
+        <span class="en">PhD Candidate</span><span class="es">Doctorando en Psicología</span> · Universidad Católica Argentina<br>
+        <a href="mailto:carlosconcharodriguez@gmail.com">carlosconcharodriguez@gmail.com</a><br>
+        <a href="https://orcid.org/0009-0009-3582-6818" target="_blank" rel="noopener">ORCID 0009-0009-3582-6818</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. FINDING -->
+<div class="finding">
+  <div class="finding-intro">
+    <div>
+      <div class="finding-label en">Empirical evidence from the framework</div>
+      <div class="finding-label es">Evidencia empírica del marco</div>
+      <h2 class="en">We are <em>misclassifying</em> treatment failure.</h2>
+      <h2 class="es">Estamos <em>clasificando mal</em> el fracaso terapéutico.</h2>
+    </div>
+    <p class="finding-deck en">n=755 justice-involved adolescents with substance use disorders, Chile. LightGBM models, 5×5 stratified cross-validation, SHAP importance analysis. SISTRAT administrative data.</p>
+    <p class="finding-deck es">n=755 adolescentes judicializados con trastornos por consumo de sustancias, Chile. Modelos LightGBM, validación cruzada estratificada 5×5, análisis de importancia SHAP. Datos administrativos SISTRAT.</p>
+  </div>
+
+  <div class="panels">
+    <div class="panel">
+      <div class="panel-tag en">Outcome A · Broad</div>
+      <div class="panel-tag es">Resultado A · Amplio</div>
+      <div class="panel-name en">Administrative definition</div>
+      <div class="panel-name es">Definición administrativa</div>
+      <div class="panel-desc en">Includes administrative discharge categories (n=641)</div>
+      <div class="panel-desc es">Incluye categorías administrativas de egreso (n=641)</div>
+      <div class="bars">
+        <div><div class="b-head"><span class="b-lbl en">Structural</span><span class="b-lbl es">Estructural</span><span class="b-val">44.7%</span></div><div class="b-track"><div class="b-fill fs" style="width:44.7%"></div></div></div>
+        <div><div class="b-head"><span class="b-lbl en">Clinical</span><span class="b-lbl es">Clínico</span><span class="b-val">45.9%</span></div><div class="b-track"><div class="b-fill fc" style="width:45.9%"></div></div></div>
+        <div><div class="b-head"><span class="b-lbl en">Demographic</span><span class="b-lbl es">Demográfico</span><span class="b-val">9.4%</span></div><div class="b-track"><div class="b-fill fd" style="width:9.4%"></div></div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-tag en">Outcome B · Restrictive</div>
+      <div class="panel-tag es">Resultado B · Restrictivo</div>
+      <div class="panel-name en">Therapeutic definition</div>
+      <div class="panel-name es">Definición terapéutica</div>
+      <div class="panel-desc en">Therapeutic discharge only (n=234)</div>
+      <div class="panel-desc es">Solo alta terapéutica (n=234)</div>
+      <div class="bars">
+        <div><div class="b-head"><span class="b-lbl en">Structural</span><span class="b-lbl es">Estructural</span><span class="b-val">39.2%</span></div><div class="b-track"><div class="b-fill fs" style="width:39.2%"></div></div></div>
+        <div><div class="b-head"><span class="b-lbl en">Clinical</span><span class="b-lbl es">Clínico</span><span class="b-val">54.2%</span></div><div class="b-track"><div class="b-fill fc" style="width:54.2%"></div></div></div>
+        <div><div class="b-head"><span class="b-lbl en">Demographic</span><span class="b-lbl es">Demográfico</span><span class="b-val">6.5%</span></div><div class="b-track"><div class="b-fill fd" style="width:6.5%"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="inversion">
+    <div class="inv-cell">
+      <div class="inv-cell-label en">Outcome A · Structural vs Clinical</div>
+      <div class="inv-cell-label es">Resultado A · Estructural vs Clínico</div>
+      <div class="inv-nums"><span class="inv-n n-s">49.4</span><span class="inv-vs">vs</span><span class="inv-n n-c">50.6</span></div>
+    </div>
+    <div class="inv-cell">
+      <div class="inv-cell-label en">Outcome B · Structural vs Clinical</div>
+      <div class="inv-cell-label es">Resultado B · Estructural vs Clínico</div>
+      <div class="inv-nums"><span class="inv-n n-s">42.0</span><span class="inv-vs">vs</span><span class="inv-n n-c">58.0</span></div>
+    </div>
+  </div>
+
+  <div class="ev-legend">
+    <div class="leg"><div class="ld ld-s"></div><span class="en">Structural</span><span class="es">Estructural</span></div>
+    <div class="leg"><div class="ld ld-c"></div><span class="en">Clinical</span><span class="es">Clínico</span></div>
+    <div class="leg"><div class="ld ld-d"></div><span class="en">Demographic</span><span class="es">Demográfico</span></div>
+  </div>
+</div>
+
+<!-- 3. INTERPRETATION -->
+<div class="interp">
+  <blockquote class="en">The standard outcome captures who navigates the <em>institutional circuit,</em> not who completes the therapeutic process.</blockquote>
+  <blockquote class="es">El resultado estándar captura quién navega el <em>circuito institucional,</em> no quién completa el proceso terapéutico.</blockquote>
+
+  <div class="interp-body">
+    <p class="en">The same predictors, the same model, the same sample: the pattern inverts completely when the outcome definition changes. This is not a measurement error. It is a specification error. The system is measuring the wrong object.</p>
+    <p class="es">Los mismos predictores, el mismo modelo, la misma muestra: el patrón se invierte completamente cuando cambia la definición del resultado. No es un error de medición. Es un error de especificación. El sistema está midiendo el objeto equivocado.</p>
+    <p class="en">Systems that attribute these results to individual characteristics, without adjusting for structural position, produce systematically distorted knowledge (and that knowledge feeds back into the conditions that constrain these adolescents).</p>
+    <p class="es">Los sistemas que atribuyen estos resultados a características individuales, sin ajustar por posición estructural, producen conocimiento sistemáticamente distorsionado (y ese conocimiento retroalimenta las condiciones que constriñen a estos adolescentes).</p>
+  </div>
+</div>
+
+<!-- 4. CONTACT -->
+<div class="contact">
+  <div>
+    <div class="c-label en">This is a working paper in development</div>
+    <div class="c-label es">Este es un documento de trabajo en desarrollo</div>
+    <p class="c-note en">The framework is open for dialogue. Write to discuss methods, replicate in other contexts, or collaborate on extensions of the Theory of Position and Margin.</p>
+    <p class="c-note es">El marco está abierto al diálogo. Escribe para discutir métodos, replicar en otros contextos, o colaborar en extensiones de la Teoría de Posición y Margen.</p>
+  </div>
+  <div>
+    <div class="c-label en">Contact</div>
+    <div class="c-label es">Contacto</div>
+    <p class="c-note"><a href="mailto:carlosconcharodriguez@gmail.com" style="color:var(--red);text-decoration:none">carlosconcharodriguez@gmail.com</a></p>
+  </div>
+</div>
+
+<footer>
+  <span class="fn en">Working paper · Zenodo 2026 · Not peer-reviewed</span>
+  <span class="fn es">Documento de trabajo · Zenodo 2026 · No sometido a revisión por pares</span>
+  <span class="fn">doi:10.5281/zenodo.19738959</span>
+</footer>
+
+<script>
+function setLang(l){
+  document.body.className='lang-'+l;
+  document.querySelectorAll('.lang-switch button').forEach(b=>{
+    b.classList.toggle('on',b.textContent===l.toUpperCase());
+  });
+}
+setLang(navigator.language.startsWith('es')?'es':'en');
+</script>
+</body>
+</html>
